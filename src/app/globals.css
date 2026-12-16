@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #f5f3ee;
+  --bg-panel: #ffffff;
+  --bg-card: #f0ede5;
+  --bg-elevated: #e6e2d8;
+  --ink-primary: #111318;
+  --ink-secondary: #484c56;
+  --ink-muted: #6c707d;
+  --border-subtle: #d5d0c4;
+  --border-strong: #181a22;
+  --accent-lime: #9ae62e;
+  --accent-lime-ink: #0a0b0f;
+  --accent-lime-text: #4d7c0f;
+  --accent-purple: #7c3aed;
+  --accent-cyan: #0284c7;
+  --accent-yellow: #eab308;
+  --grid-dot: rgba(17, 19, 24, 0.08);
+}
+
+html.dark {
+  --bg-canvas: #0a0b0f;
+  --bg-panel: #11131b;
+  --bg-card: #161924;
+  --bg-elevated: #1e2230;
+  --ink-primary: #f5f6fa;
+  --ink-secondary: #b4b8c7;
+  --ink-muted: #7b8094;
+  --border-subtle: #252938;
+  --border-strong: #393f56;
+  --accent-lime: #9ae62e;
+  --accent-lime-ink: #0a0b0f;
+  --accent-lime-text: #9ae62e;
+  --accent-purple: #8b5cf6;
+  --accent-cyan: #38bdf8;
+  --accent-yellow: #facc15;
+  --grid-dot: rgba(245, 246, 250, 0.06);
+}
+
+@theme inline {
+  --font-marker: var(--font-permanent-marker), ui-sans-serif, system-ui, sans-serif;
+  --font-hand: var(--font-caveat), cursive, sans-serif;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-panel: var(--bg-panel);
+  --color-card: var(--bg-card);
+  --color-elevated: var(--bg-elevated);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-subtle: var(--border-subtle);
+  --color-strong: var(--border-strong);
+  --color-lime: var(--accent-lime);
+  --color-lime-ink: var(--accent-lime-ink);
+  --color-lime-text: var(--accent-lime-text);
+  --color-purple: var(--accent-purple);
+  --color-cyan: var(--accent-cyan);
+  --color-yellow: var(--accent-yellow);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::selection {
+  background-color: var(--accent-lime);
+  color: var(--accent-lime-ink);
+}
+
+/* Subtle zine dot matrix pattern */
+.zine-dot-bg {
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Expressive brutalist-zine offset shadow in light mode, glow border in dark mode */
+.zine-panel-shadow {
+  box-shadow: 0 18px 45px rgba(10, 11, 15, 0.08);
+}
+
+html.dark .zine-panel-shadow {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow {
+    animation: none;
+  }
+}
